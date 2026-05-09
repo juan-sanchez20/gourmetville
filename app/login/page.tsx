@@ -1,8 +1,12 @@
 "use client";
+import { useState } from 'react';
 import Link from 'next/link';
-import { Mail, Lock, UtensilsCrossed } from 'lucide-react';
+import { Mail, Lock, UtensilsCrossed, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginPage() {
+  // Estado para mostrar/ocultar contraseña
+  const [showPass, setShowPass] = useState(false);
+
   return (
     <div className="min-h-screen bg-[#0f172a] flex flex-col items-center justify-center p-4 font-sans text-white">
       {/* Header con Logo */}
@@ -33,7 +37,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {/* Campo Contraseña */}
+          {/* Campo Contraseña con botón de visibilidad */}
           <div>
             <label className="block text-xs font-semibold mb-2 text-gray-300 uppercase tracking-wider">
               Contraseña
@@ -43,14 +47,21 @@ export default function LoginPage() {
                 <Lock size={18} />
               </span>
               <input 
-                type="password" 
+                type={showPass ? "text" : "password"} 
                 placeholder="••••••••" 
-                className="w-full pl-10 pr-4 py-3 bg-[#0f172a] border border-gray-700 rounded-lg outline-none focus:border-[#c5a048] transition-colors placeholder:text-gray-600" 
+                className="w-full pl-10 pr-12 py-3 bg-[#0f172a] border border-gray-700 rounded-lg outline-none focus:border-[#c5a048] transition-colors placeholder:text-gray-600" 
               />
+              {/* Botón para mostrar/ocultar */}
+              <button 
+                type="button"
+                onClick={() => setShowPass(!showPass)}
+                className="absolute right-3 inset-y-0 flex items-center text-gray-500 hover:text-[#c5a048] transition-colors"
+              >
+                {showPass ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
             </div>
           </div>
 
-          {/* Enlace de Olvidaste tu contraseña */}
           <div className="flex justify-end">
             <button type="button" className="text-xs text-[#c5a048] hover:text-[#e0b85a] transition-colors">
               ¿Olvidaste tu contraseña?

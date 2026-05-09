@@ -49,7 +49,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#0f172a] text-white">
-      {/* --- NAVBAR RESTAURADA --- */}
+      {/* --- NAVBAR --- */}
       <nav className="fixed top-0 w-full z-50 bg-[#0f172a]/80 backdrop-blur-md border-b border-gray-800 px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-2">
           <Utensils className="text-[#c5a048]" size={24} />
@@ -80,7 +80,7 @@ export default function Home() {
             Experiencias gastronómicas únicas en el corazón del Meta
           </p>
 
-          {/* BARRA DE BÚSQUEDA INTEGRADA */}
+          {/* BARRA DE BÚSQUEDA */}
           <div className="bg-[#1e293b] p-2 rounded-2xl border border-gray-700 flex flex-col md:flex-row items-center gap-3 shadow-2xl relative">
             <div className="flex items-center flex-1 px-4 w-full">
               <Search className="text-gray-500 mr-3" size={22} />
@@ -95,7 +95,6 @@ export default function Home() {
             </div>
 
             <div className="flex gap-2 w-full md:w-auto">
-              {/* Dropdown Zona */}
               <div className="relative flex-1">
                 <button 
                   onClick={() => { setShowZonas(!showZonas); setShowCocinas(false); }}
@@ -117,7 +116,6 @@ export default function Home() {
                 )}
               </div>
 
-              {/* Dropdown Cocina */}
               <div className="relative flex-1">
                 <button 
                   onClick={() => { setShowCocinas(!showCocinas); setShowZonas(false); }}
@@ -150,23 +148,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* --- SECCIÓN DE RESULTADOS --- */}
+      {/* --- SECCIÓN DE RESULTADOS CON NAVEGACIÓN --- */}
       <section className="p-10 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {filtered.map(res => (
-            <div key={res.id} className="bg-[#1e293b]/40 rounded-2xl border border-gray-800 p-4 hover:border-[#c5a048] transition-colors group cursor-pointer">
-              <div className="overflow-hidden rounded-xl mb-4">
-                <img src={res.img} className="h-48 w-full object-cover group-hover:scale-110 transition-transform duration-500" alt={res.name} />
+            <Link href={`/restaurant/${res.id}`} key={res.id}>
+              <div className="bg-[#1e293b]/40 rounded-2xl border border-gray-800 p-4 hover:border-[#c5a048] transition-colors group cursor-pointer h-full">
+                <div className="overflow-hidden rounded-xl mb-4">
+                  <img src={res.img} className="h-48 w-full object-cover group-hover:scale-110 transition-transform duration-500" alt={res.name} />
+                </div>
+                <h4 className="text-xl font-bold mb-1 group-hover:text-[#c5a048] transition-colors">{res.name}</h4>
+                <p className="text-gray-400 text-sm mb-3">{res.type} • {res.location}</p>
+                <div className="flex justify-between items-center">
+                  <span className="text-[#c5a048] font-bold">⭐ {res.rating}</span>
+                  <span className="text-xs bg-gray-800 px-2 py-1 rounded text-gray-400">{res.price}</span>
+                </div>
               </div>
-              <h4 className="text-xl font-bold mb-1">{res.name}</h4>
-              <p className="text-gray-400 text-sm mb-3">{res.type} • {res.location}</p>
-              <div className="flex justify-between items-center">
-                <span className="text-[#c5a048] font-bold">⭐ {res.rating}</span>
-                <span className="text-xs bg-gray-800 px-2 py-1 rounded text-gray-400">{res.price}</span>
-              </div>
-            </div>
+            </Link>
           ))}
         </div>
+        
+        {/* Aviso si no hay resultados */}
+        {filtered.length === 0 && (
+          <div className="text-center py-20">
+            <p className="text-gray-500">No se encontraron restaurantes con esos filtros.</p>
+          </div>
+        )}
       </section>
     </main>
   );
